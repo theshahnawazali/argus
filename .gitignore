@@ -1,0 +1,11 @@
+# Data and model files
+*.csv
+*.pkl
+
+# common bhi rakh lo saath me (achhi practice)
+__pycache__/
+*.pyc
+.env
+.ipynb_checkpoints/
+venv/
+.DS_Store

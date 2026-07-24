@@ -64,8 +64,8 @@ def handle_manual_filling(
                 unknown_value=-1
             )
 
-            X_train[col] = encoder.fit_transform(X_train[col])
-            X_test[col] = encoder.transform(X_test[col])
+            X_train[col] = encoder.fit_transform(X_train[[col]])
+            X_test[col] = encoder.transform(X_test[[col]])
 
         elif col in TF_COLUMNS:
             X_train[col] = X_train[col].map(TF_MAP)

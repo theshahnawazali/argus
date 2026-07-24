@@ -1,3 +1,25 @@
+TRANSACTION_PATH = "data/raw/train_transaction.csv"
+IDENTITY_PATH = "data/raw/train_identity.csv"
+
+BEST_PARAM = {
+    'booster': 'dart',
+    'lambda': 0.020507053463667487,
+    'alpha': 0.00020247471800450897,
+    'subsample': 0.90645212033356,
+    'colsample_bytree': 0.8518761057364588,
+    'max_depth': 9, 
+    'min_child_weight': 2,
+    'eta': 0.2523170285096964,
+    'gamma': 1.6249998983347517e-08,
+    'grow_policy': 'depthwise',
+    'sample_type': 'weighted',
+    'normalize_type': 'tree',
+    'rate_drop': 0.00015447413824553802,
+    'skip_drop': 0.4215117346958817,
+    'num_boost_round': 380
+    }
+
+
 ORDINAL_COLUMNS = [
     "ProductCD",
     "card4",
@@ -10,6 +32,8 @@ ORDINAL_COLUMNS = [
     "id_31",
     "id_33",
     "id_34",
+    "id_27",
+    "id_23",
     "DeviceType",
     "DeviceInfo"
 ]

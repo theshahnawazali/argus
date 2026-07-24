@@ -4,3 +4,5 @@ joblib
 shap
 plotly
 scikit-learn
+fastapi
+pydantic

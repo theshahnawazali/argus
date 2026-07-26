@@ -2,12 +2,13 @@ import shap
 import joblib
 import pandas as pd
 
-
-final_model = joblib.load('models/final_model.pkl')
-explainer = shap.TreeExplainer(final_model)
+pipeline = joblib.load("models/xgb_pipeline.pkl")
+model = pipeline.named_steps["classifier"]
+explainer = shap.TreeExplainer(model)
 
 def explain_prediction(input_df: pd.DataFrame, top_n: int = 5) -> list:
-    shap_values = explainer.shap_values(input_df)
+    X_processed = pipeline[:-1].transform(input_df)
+    shap_values = explainer.shap_values(X_processed)
     
     feature_impact = list(zip(input_df.columns, shap_values[0]))
     

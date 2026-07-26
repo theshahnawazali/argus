@@ -1,112 +1,82 @@
 import fastapi 
+import pandas as pd
 import joblib
 from pipeline.data_loader import load_training_data
-from pipeline.preprocessing import (
-    handle_missing_categorical,
-    handle_manual_filling,
-    handle_missing_numerical
-)
-from pipeline.train import (
-    train_test_split,
-    train_model_pipeline
-)
-from pipeline.evaluation import model_evaluation
+from schemas.predict import Predict
+from pipeline.explain import explain_prediction
+from pipeline.train import train_test_split
 from pipeline.config import (
+    FOUND_COLUMNS,
+    ORDINAL_COLUMNS,
+    TF_COLUMNS,
     TRANSACTION_PATH,
     IDENTITY_PATH,
     BEST_PARAM
 )
+from sklearn.metrics import (
+    accuracy_score,
+    precision_score,
+    recall_score,
+    f1_score,
+    roc_auc_score,
+    confusion_matrix,
+    classification_report
+)
+from pipeline.pipeline_builder import build_full_xgb_pipeline
+import warnings
+warnings.filterwarnings('ignore', category=pd.errors.PerformanceWarning)
+
+
+pipeline = joblib.load("models/xgb_pipeline.pkl")
 
 app = fastapi.FastAPI()
 
 @app.get("/model/train")
-def train_xgb_model():
+def train_xgb_pipeline_model():
+    print("Loading data")
+    df = load_training_data(TRANSACTION_PATH, IDENTITY_PATH)
 
-    print("Loading data..........")
-    train = load_training_data(
-        transaction_path=TRANSACTION_PATH,
-        identity_path=IDENTITY_PATH
-    )
-    feature_cols = [col for col in train.columns if col not in ['isFraud', 'TransactionID']]
+    print("Spliting data into x and y")
+    X = df.drop(columns=['isFraud'])
+    y = df['isFraud']
 
-    numerical_cols = train[feature_cols].select_dtypes(include=['int', "float"]).columns.tolist()
-    categorical_cols = train[feature_cols].select_dtypes(include=['object', 'string']).columns.tolist()
+    print("Spliting data into train test")
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
 
-    
-    print("Filling numerical missing data.......")
-    df = handle_missing_numerical(
-        train,
-        numerical_cols
-    )
+    n_estimators = BEST_PARAM.pop('num_boost_round')
 
-    print("Filling categorical missing data.......")
-    df = handle_missing_categorical(
-        df,
-        categorical_cols
-    )
-
-    X = train.drop('isFraud', axis=1)
-    y = train['isFraud']
-
-    print("Train test split........")
-    X_train, X_test, y_train, y_test = train_test_split(
-        X,
-        y,
-        test_size=0.2,
-        random_state=42,
-        stratify=y
-    )
-    print("Converting categorical data into numericals.")
-    X_train_filled, X_test_filled = handle_manual_filling(
-        X_train=X_train,
-        X_test=X_test
-    )
-    n_estimators = BEST_PARAM.pop("num_boost_round")
-
-    print("Training model")
-    model = train_model_pipeline(
-        X_train_filled,
-        y_train,
-        param = BEST_PARAM,
-        device="cuda",
-        objective="binary:logistic",
-        eval_metric="aucpr",
-        random_state=42,
+    print("Building pipeline")
+    pipeline = build_full_xgb_pipeline(
+        ordinal_cols=ORDINAL_COLUMNS,
+        tf_cols=TF_COLUMNS,
+        found_cols=FOUND_COLUMNS,
+        # numerical_cols=None,
+        best_params=BEST_PARAM,
         n_estimators=n_estimators
     )
-    print("Model saved successfull.")
+
+    print("Training on pipeline")
+    pipeline.fit(X_train, y_train)
+    print("Training complete")
+
+    print("Saving pipeline")
+    joblib.dump(pipeline, "models/xgb_pipeline.pkl")
+    print("Pipeline Saved succesfully.")
+
+
 
 @app.get("/model/evaluation")
-def model_evaluation_scores(
-    # model_name : str
-):
+def model_evaluation_scores():
     print("Loading data..........")
     train = load_training_data(
         transaction_path=TRANSACTION_PATH,
         identity_path=IDENTITY_PATH
     )
-    feature_cols = [col for col in train.columns if col not in ['isFraud', 'TransactionID']]
-
-    numerical_cols = train[feature_cols].select_dtypes(include=['int', "float"]).columns.tolist()
-    categorical_cols = train[feature_cols].select_dtypes(include=['object', 'string']).columns.tolist()
-
-    
-    print("Filling numerical missing data.......")
-    df = handle_missing_numerical(
-        train,
-        numerical_cols
-    )
-
-    print("Filling categorical missing data.......")
-    df = handle_missing_categorical(
-        df,
-        categorical_cols
-    )
 
     X = train.drop('isFraud', axis=1)
     y = train['isFraud']
     
-    X_train, X_test, y_train, y_test = train_test_split(
+    _, X_test, _, y_test = train_test_split(
         X,
         y,
         test_size=0.2,
@@ -114,18 +84,39 @@ def model_evaluation_scores(
         stratify=y
     )
 
-    print("Converting categorical data into numericals.")
+    y_pred = pipeline.predict(X_test)
+    y_prob = pipeline.predict_proba(X_test)[:, 1]
 
-    X_train_filled, X_test_filled = handle_manual_filling(
-        X_train=X_train,
-        X_test=X_test
+    return {
+        "Accuracy" : accuracy_score(y_test, y_pred),
+        "Precision" : precision_score(y_test, y_pred),
+        "Recall"   : recall_score(y_test, y_pred),
+        "F1 Score" : f1_score(y_test, y_pred),
+        "ROC AUC" : roc_auc_score(y_test, y_prob)
+    }
+
+@app.get('/model/eplaination')
+def model_explainations():
+    train = load_training_data(
+        transaction_path=TRANSACTION_PATH,
+        identity_path=IDENTITY_PATH
     )
     
-    res = model_evaluation(
-        model_name="pipeline_xgb_model.pkl",
-        X_test=X_test_filled,
-        y_test=y_test
+    X = train.drop('isFraud', axis=1)
+    y = train['isFraud']
+    
+    _, X_test, _, y_test = train_test_split(
+        X,
+        y,
+        test_size=0.2,
+        random_state=42,
+        stratify=y
+    )
+
+    input_df = X_test.iloc[[0]] 
+
+    res = explain_prediction(
+        input_df=input_df
     )
 
     return res
-

@@ -22,11 +22,11 @@ Two datasets joined by `TransactionID`: `train_transaction.csv` + `train_identit
   
 | Metric    | Baseline (Before Tuning) | Optimal Model (After Optuna) |
 |-----------|--------------------------|-----------------------------|
-| Accuracy  | 97.96%                   | 98.68%                      |
-| Precision | 89.44%                   | 94.82%                      |
-| Recall    | 47.16%                   | **66.08%**                  |
-| F1-score  | 61.76%                   | **77.88%**                  |
-| ROC-AUC   | 0.9259                   | **0.9707**                  |
+| Accuracy  | 97.96%                   | 98.73%                      |
+| Precision | 89.44%                   | 94.77%                      |
+| Recall    | 47.16%                   | **66.48%**                  |
+| F1-score  | 61.76%                   | **77.83%**                  |
+| ROC-AUC   | 0.9259                   | **0.9711**                  |
 | AUPRC     | —                        | **0.84**                    |
   
 **The significance of these results:** In the case of fraud detection, accuracy is irrelevant because of the strong class imbalance — the model could just predict "no fraud" for all transactions and still have 99.8% accuracy. Argus' performance is assessed mainly through **AUPRC and Recall** because any false negative frauds have a cost in dollars.
@@ -57,9 +57,7 @@ The synthetic examples created via SMOTE failed to generalize well on the unseen
 | **Interpretability**| SHAP (`TreeExplainer`) |
 | **Preprocessing**| pandas, NumPy |
 | **Experimenting**| Jupyter Notebook |
-| **Backend**     | FastAPI, JWT authentication, Redis, PostgreSQL |
-| **Frontend**    | React, Recharts |
-| **Deployment**  | Docker, Docker Compose |
+| **Backend**     | FastAPI|
 
 ---
 
@@ -73,23 +71,32 @@ Argus/
 │   ├── __init__.py
 │   ├── config.py             # paths, column lists, best hyperparameters
 │   ├── data_loader.py         # loads & merges transaction + identity data
-│   ├── preprocessing.py       # missing value handling, encoding, scaling
+│   ├── transformers.py         # custom sklearn-compatible transformer classes
 │   ├── train.py                # model training entrypoint
-│   ├── evaluate.py             # metrics, confusion matrix, PR curve
-│   ├── predict.py              # inference on new/unseen data
+│   ├── pipeline_builder.py     # assembles the full sklearn Pipeline
+│   ├── train.py                # train test split
 │   └── explain.py              # SHAP-based prediction explanations
 │
-├── models/                     # saved model, encoders, scaler (gitignored)
-├── data/                        # raw + processed data (gitignored)
-├── artifacts/                   # saved plots (confusion matrix, PR curve)
+├── models/                     # final pipeline
+├── data/
+│   └── raw/                       # place train_transaction.csv & train_identity.csv here (gitignored)
 ├── notebooks/
-│   └── exploration.ipynb        # EDA, experimentation, Optuna trials
+│   ├── 01_data_loading.ipynb
+│   ├── 02_eda.ipynb
+│   ├── 03_preprocessing.ipynb
+│   ├── 04_model_training.ipynb
+│   ├── 05_hyperparameter_tuning.ipynb
+│   ├── 06_optuna_analysis.ipynb
+│   ├── 07_final_model.ipynb
+│   ├── 08_evaluation_and_visualization.ipynb
+│   └── 09_shap_explainability.ipynb
 │
 ├── main.py                       # pipeline runner
 ├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
+> **Note:** Preprocessing is implemented as a single sklearn.pipeline.Pipeline (custom transformers + XGBClassifier as the final step) rather than standalone functions. This means the entire preprocessing + model is saved and loaded as one artifact (models/xgb_pipeline.pkl), eliminating the need to separately track encoders/scalers and reducing the risk of train/inference mismatch.
  
 ---
 
@@ -125,7 +132,7 @@ conda activate argus
 pip install -r requirements.txt
 
 # Run the training pipeline
-python main.py
+python uvicorn main:app
 ```
 
 **Dataset:** [IEEE-CIS Fraud Detection (Kaggle)](https://www.kaggle.com/c/ieee-fraud-detection)

@@ -6,3 +6,4 @@ plotly
 scikit-learn
 fastapi
 pydantic
+fastapi[standard]

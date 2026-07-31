@@ -7,3 +7,5 @@ scikit-learn
 fastapi
 pydantic
 fastapi[standard]
+imbalanced-learn
+lightgbm

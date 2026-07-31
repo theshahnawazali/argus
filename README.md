@@ -29,7 +29,7 @@ Two datasets joined by `TransactionID`: `train_transaction.csv` + `train_identit
 | ROC-AUC   | 0.9259       | **0.9707**        | 0.7163            |  0.9757                |
 | AUPRC     | —            | **0.84**          | 40.69%            |  -                     |
 
-![XGB vs GBM](images\xgb-vs-gbm.png)
+![XGB vs GBM](images/xgb-vs-gbm.png)
 
 **The significance of these results:** In the case of fraud detection, accuracy is irrelevant because of the strong class imbalance — the model could just predict "no fraud" for all transactions and still have 99.8% accuracy. Argus' performance is assessed mainly through **AUPRC and Recall** because any false negative frauds have a cost in dollars.
 

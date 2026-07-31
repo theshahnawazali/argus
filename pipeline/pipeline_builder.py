@@ -3,6 +3,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import OrdinalEncoder, FunctionTransformer
 from xgboost import XGBClassifier
+from lightgbm import LGBMClassifier
 from pipeline.transformers import MissingValueHandler
 from pipeline.config import (
     TF_MAP,
@@ -79,4 +80,38 @@ def build_full_xgb_pipeline(
 
     return pipeline
     
+def build_full_gbm_pipeline(
+    ordinal_cols,
+    tf_cols,
+    found_cols,
+    best_params,
+):
+    missing_handler = MissingValueHandler() 
+
+    manual_map_transformer = FunctionTransformer(
+        apply_manual_filling,
+        kw_args={
+           "tf_cols": tf_cols,
+            "found_cols": found_cols 
+        }
+    )
+
+    ordinal_transformer = ColumnTransformer(
+        transformers = [
+            ("ordinal", OrdinalEncoder(handle_unknown="use_encoded_value",unknown_value=-1), ordinal_cols)
+        ],
+        remainder='passthrough',
+        verbose_feature_names_out=False
+    )
+
+    ordinal_transformer.set_output(transform="pandas")
+
+    pipeline = Pipeline([
+        ('missing_handler', missing_handler),
+        ('manual_maps', manual_map_transformer),
+        ('ordinal_encode', ordinal_transformer),
+        ('classifier', LGBMClassifier(**best_params,verbosity = -1, random_state=42))
+    ])
+
+    return pipeline
 

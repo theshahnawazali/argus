@@ -19,6 +19,17 @@ BEST_PARAM = {
     'num_boost_round': 380
     }
 
+GBM_BEST_PARAM = {
+    'lambda_l1': 1.925584168113681e-05,
+    'lambda_l2': 3.061419825296973e-07,
+    'num_leaves': 239,
+    'feature_fraction': 0.9608707142478429,
+    'bagging_fraction': 0.9022292824022092,
+    'bagging_freq': 3,
+    'min_child_samples': 42,
+    'num_boost_round': 381
+    }
+
 
 ORDINAL_COLUMNS = [
     "ProductCD",

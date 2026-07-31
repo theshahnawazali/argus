@@ -20,15 +20,16 @@ Argus is a complete machine learning system for real-time fraud detection of fin
   
 Two datasets joined by `TransactionID`: `train_transaction.csv` + `train_identity.csv` (IEEE-CIS Fraud Detection Competition).
   
-| Metric    | Baseline (Before Tuning) | Optimal Model (After Optuna) |
-|-----------|--------------------------|-----------------------------|
-| Accuracy  | 97.96%                   | 98.73%                      |
-| Precision | 89.44%                   | 94.77%                      |
-| Recall    | 47.16%                   | **66.48%**                  |
-| F1-score  | 61.76%                   | **77.83%**                  |
-| ROC-AUC   | 0.9259                   | **0.9711**                  |
-| AUPRC     | —                        | **0.84**                    |
-  
+| Metric    | XGB Baseline | XGB Optimal Model | LightGBM Baseline | LightGBM Optimal Model |
+|-----------|--------------|-------------------|-------------------|------------------------|
+| Accuracy  | 97.96%       | 98.69%            | 97.83%            |  98.80%                |
+| Precision | 89.44%       | 94.83%            | 89.08%            |  96.89%                |
+| Recall    | 47.16%       | **66.08%**        | 43.45%            |  67.77%                |
+| F1-score  | 61.76%       | **77.88%**        | 58.41%            |  79.76%                |
+| ROC-AUC   | 0.9259       | **0.9707**        | 0.7163            |  0.9757                |
+| AUPRC     | —            | **0.84**          | 40.69%            |  -                     |
+
+![XGB vs GBM](images\xgb vs gbm.png)
 **The significance of these results:** In the case of fraud detection, accuracy is irrelevant because of the strong class imbalance — the model could just predict "no fraud" for all transactions and still have 99.8% accuracy. Argus' performance is assessed mainly through **AUPRC and Recall** because any false negative frauds have a cost in dollars.
 
 
@@ -52,7 +53,7 @@ The synthetic examples created via SMOTE failed to generalize well on the unseen
 
 | Layer           | Tools |
 |-----------------|-------|
-| **Modeling**    | XGBoost, scikit-learn |
+| **Modeling**    | XGBoost, LightGBM, scikit-learn |
 | **Optimization**| Optuna (with `MedianPruner`) |
 | **Interpretability**| SHAP (`TreeExplainer`) |
 | **Preprocessing**| pandas, NumPy |
@@ -132,7 +133,7 @@ conda activate argus
 pip install -r requirements.txt
 
 # Run the training pipeline
-python uvicorn main:app
+uvicorn main:app
 ```
 
 **Dataset:** [IEEE-CIS Fraud Detection (Kaggle)](https://www.kaggle.com/c/ieee-fraud-detection)

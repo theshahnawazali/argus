@@ -2,13 +2,33 @@ import shap
 import joblib
 import pandas as pd
 
-pipeline = joblib.load("models/xgb_pipeline.pkl")
-model = pipeline.named_steps["classifier"]
-explainer = shap.TreeExplainer(model)
+xgb_pipeline = joblib.load("models/xgb_pipeline.pkl")
+gbm_pipeline = joblib.load("models/xgb_pipeline.pkl")
 
-def explain_prediction(input_df: pd.DataFrame, top_n: int = 5) -> list:
-    X_processed = pipeline[:-1].transform(input_df)
-    shap_values = explainer.shap_values(X_processed)
+def choose_pipeline(
+    model_name : str
+):
+    if model_name == "xgb":
+        pipeline = xgb_pipeline
+    else:
+        pipeline = gbm_pipeline
+
+    model = pipeline.named_steps["classifier"]
+    explainer = shap.TreeExplainer(model)
+
+    return pipeline, model, explainer
+
+
+def explain_prediction(
+    input_df : pd.DataFrame,
+    model_name : str,
+    top_n : int = 5,
+) -> list:
+
+    model = choose_pipeline(model_name)
+
+    X_processed = model[0][:-1].transform(input_df)
+    shap_values = model[2].shap_values(X_processed)
     
     feature_impact = list(zip(input_df.columns, shap_values[0]))
     

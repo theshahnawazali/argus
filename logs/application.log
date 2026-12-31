@@ -1,3 +1,156 @@
 2026-12-27 02:04:07 | INFO     | __main__ | ML Project Started
 2026-12-27 02:04:07 | WARNING  | __main__ | Dataset has missing values
 2026-12-27 02:04:07 | ERROR    | __main__ | Model training failed
+2026-12-31 14:27:15 | INFO     | __main__ | ML Project Started
+2026-12-31 14:27:15 | WARNING  | __main__ | Dataset has missing values
+2026-12-31 14:27:15 | ERROR    | __main__ | Model training failed
+2026-12-31 15:01:32 | INFO     | __main__ | Training Started
+2026-12-31 15:02:26 | INFO     | __main__ | Training Started
+2026-12-31 15:02:30 | INFO     | src.data.data_loader | Shapes of transaction (590540, 394)
+2026-12-31 15:02:30 | INFO     | src.data.data_loader | Shapes of identity (144233, 41)
+2026-12-31 15:04:43 | INFO     | src.data.data_loader | merge file save succesfully at C:\Users\Shahnawaz Ali\Desktop\Argus\data\processed\data.csv
+2026-12-31 15:04:43 | INFO     | __main__ | Merged Transaction and Identity data
+2026-12-31 15:04:46 | INFO     | src.data.data_loader | Row: 590540, Columns: 434
+2026-12-31 15:04:46 | INFO     | src.data.data_loader | There are 414 columns in train dataset with missing values.
+2026-12-31 15:04:46 | INFO     | __main__ | Merge data loaded
+2026-12-31 15:04:46 | INFO     | __main__ | Numerical: 401, Categorical: 31
+2026-12-31 15:04:46 | INFO     | __main__ | Calculated missing percentage and divide into high, medium and low
+2026-12-31 15:12:58 | INFO     | __main__ | Training Started
+2026-12-31 15:13:01 | INFO     | src.data.data_loader | Shapes of transaction (590540, 394)
+2026-12-31 15:13:01 | INFO     | src.data.data_loader | Shapes of identity (144233, 41)
+2026-12-31 15:13:03 | INFO     | src.data.data_loader | merge file save succesfully at C:\Users\Shahnawaz Ali\Desktop\Argus\data\processed\data.csv
+2026-12-31 15:13:03 | INFO     | __main__ | Merged Transaction and Identity data
+2026-12-31 15:13:03 | INFO     | src.data.data_loader | Row: 10000, Columns: 434
+2026-12-31 15:13:03 | INFO     | src.data.data_loader | There are 327 columns in train dataset with missing values.
+2026-12-31 15:13:03 | INFO     | __main__ | Merge data loaded
+2026-12-31 15:13:03 | INFO     | __main__ | Numerical: 401, Categorical: 31
+2026-12-31 15:13:03 | INFO     | __main__ | Calculated missing percentage and divide into high, medium and low
+2026-12-31 15:13:57 | INFO     | __main__ | Training Started
+2026-12-31 15:13:57 | INFO     | __main__ | Using only first 10k row for fast execution
+2026-12-31 15:13:57 | INFO     | __main__ | Merged Transaction and Identity data
+2026-12-31 15:13:57 | INFO     | src.data.data_loader | Row: 10000, Columns: 434
+2026-12-31 15:13:57 | INFO     | src.data.data_loader | There are 327 columns in train dataset with missing values.
+2026-12-31 15:13:57 | INFO     | __main__ | Merge data loaded
+2026-12-31 15:13:57 | INFO     | __main__ | Numerical: 401, Categorical: 31
+2026-12-31 15:13:57 | INFO     | __main__ | Calculated missing percentage and divide into high, medium and low
+2026-12-31 16:18:56 | INFO     | __main__ | Training Started
+2026-12-31 16:18:56 | INFO     | __main__ | Using only first 10k row for fast execution
+2026-12-31 16:18:56 | INFO     | __main__ | Merged Transaction and Identity data
+2026-12-31 16:18:56 | INFO     | src.data.data_loader | Row: 10000, Columns: 434
+2026-12-31 16:18:56 | INFO     | src.data.data_loader | There are 327 columns in train dataset with missing values.
+2026-12-31 16:18:56 | INFO     | __main__ | Merge data loaded
+2026-12-31 16:18:56 | INFO     | __main__ | Numerical: 401, Categorical: 31
+2026-12-31 16:18:56 | INFO     | __main__ | Calculated missing percentage and divide into high, medium and low
+2026-12-31 16:18:56 | INFO     | __main__ | Split the dataset
+2026-12-31 16:23:48 | INFO     | __main__ | Training Started
+2026-12-31 16:23:48 | INFO     | __main__ | Using only first 10k row for fast execution
+2026-12-31 16:23:48 | INFO     | __main__ | Merged Transaction and Identity data
+2026-12-31 16:23:48 | INFO     | src.data.data_loader | Row: 10000, Columns: 434
+2026-12-31 16:23:48 | INFO     | src.data.data_loader | There are 327 columns in train dataset with missing values.
+2026-12-31 16:23:48 | INFO     | __main__ | Merge data loaded
+2026-12-31 16:23:48 | INFO     | __main__ | Numerical: 401, Categorical: 31
+2026-12-31 16:23:48 | INFO     | __main__ | Calculated missing percentage and divide into high, medium and low
+2026-12-31 16:23:48 | INFO     | __main__ | Split the dataset
+2026-12-31 16:23:48 | INFO     | src.preprocessing.preprocessor | Build numerical pipeline
+2026-12-31 16:23:48 | INFO     | src.preprocessing.preprocessor | Build ordinal pipeline
+2026-12-31 16:23:48 | INFO     | src.preprocessing.preprocessor | Build mapping pipeline
+2026-12-31 16:23:48 | INFO     | src.preprocessing.preprocessor | Build nominal pipeline
+2026-12-31 16:23:48 | INFO     | src.preprocessing.preprocessor | Build column transformer
+2026-12-31 16:24:01 | INFO     | __main__ | Training Started
+2026-12-31 16:24:01 | INFO     | __main__ | Using only first 10k row for fast execution
+2026-12-31 16:24:01 | INFO     | __main__ | Merged Transaction and Identity data
+2026-12-31 16:24:01 | INFO     | src.data.data_loader | Row: 10000, Columns: 434
+2026-12-31 16:24:01 | INFO     | src.data.data_loader | There are 327 columns in train dataset with missing values.
+2026-12-31 16:24:01 | INFO     | __main__ | Merge data loaded
+2026-12-31 16:24:01 | INFO     | __main__ | Numerical: 401, Categorical: 31
+2026-12-31 16:24:01 | INFO     | __main__ | Calculated missing percentage and divide into high, medium and low
+2026-12-31 16:24:02 | INFO     | __main__ | Split the dataset
+2026-12-31 16:24:02 | INFO     | src.preprocessing.preprocessor | Build numerical pipeline
+2026-12-31 16:24:02 | INFO     | src.preprocessing.preprocessor | Build ordinal pipeline
+2026-12-31 16:24:02 | INFO     | src.preprocessing.preprocessor | Build mapping pipeline
+2026-12-31 16:24:02 | INFO     | src.preprocessing.preprocessor | Build nominal pipeline
+2026-12-31 16:24:02 | INFO     | src.preprocessing.preprocessor | Build column transformer
+2026-12-31 16:26:54 | INFO     | __main__ | Training Started
+2026-12-31 16:26:54 | INFO     | __main__ | Using only first 10k row for fast execution
+2026-12-31 16:26:54 | INFO     | __main__ | Merged Transaction and Identity data
+2026-12-31 16:26:54 | INFO     | src.data.data_loader | Row: 10000, Columns: 434
+2026-12-31 16:26:54 | INFO     | src.data.data_loader | There are 327 columns in train dataset with missing values.
+2026-12-31 16:26:54 | INFO     | __main__ | Merge data loaded
+2026-12-31 16:26:54 | INFO     | __main__ | Numerical: 401, Categorical: 31
+2026-12-31 16:26:54 | INFO     | __main__ | Calculated missing percentage and divide into high, medium and low
+2026-12-31 16:26:54 | INFO     | __main__ | Split the dataset
+2026-12-31 16:26:54 | INFO     | src.preprocessing.preprocessor | Build numerical pipeline
+2026-12-31 16:26:54 | INFO     | src.preprocessing.preprocessor | Build ordinal pipeline
+2026-12-31 16:26:54 | INFO     | src.preprocessing.preprocessor | Build mapping pipeline
+2026-12-31 16:26:54 | INFO     | src.preprocessing.preprocessor | Build nominal pipeline
+2026-12-31 16:26:54 | INFO     | src.preprocessing.preprocessor | Build column transformer
+2026-12-31 16:29:08 | INFO     | __main__ | Training Started
+2026-12-31 16:29:08 | INFO     | __main__ | Using only first 10k row for fast execution
+2026-12-31 16:29:08 | INFO     | __main__ | Merged Transaction and Identity data
+2026-12-31 16:29:08 | INFO     | src.data.data_loader | Row: 10000, Columns: 434
+2026-12-31 16:29:08 | INFO     | src.data.data_loader | There are 327 columns in train dataset with missing values.
+2026-12-31 16:29:08 | INFO     | __main__ | Merge data loaded
+2026-12-31 16:29:08 | INFO     | __main__ | Numerical: 401, Categorical: 31
+2026-12-31 16:29:08 | INFO     | __main__ | Calculated missing percentage and divide into high, medium and low
+2026-12-31 16:29:08 | INFO     | __main__ | Split the dataset
+2026-12-31 16:29:08 | INFO     | src.preprocessing.preprocessor | Build numerical pipeline
+2026-12-31 16:29:08 | INFO     | src.preprocessing.preprocessor | Build ordinal pipeline
+2026-12-31 16:29:08 | INFO     | src.preprocessing.preprocessor | Build mapping pipeline
+2026-12-31 16:29:08 | INFO     | src.preprocessing.preprocessor | Build nominal pipeline
+2026-12-31 16:29:08 | INFO     | src.preprocessing.preprocessor | Build column transformer
+2026-12-31 16:34:35 | INFO     | __main__ | Training Started
+2026-12-31 16:34:35 | INFO     | __main__ | Using only first 10k row for fast execution
+2026-12-31 16:34:35 | INFO     | __main__ | Merged Transaction and Identity data
+2026-12-31 16:34:35 | INFO     | src.data.data_loader | Row: 10000, Columns: 434
+2026-12-31 16:34:35 | INFO     | src.data.data_loader | There are 327 columns in train dataset with missing values.
+2026-12-31 16:34:35 | INFO     | __main__ | Merge data loaded
+2026-12-31 16:34:35 | INFO     | __main__ | Numerical: 401, Categorical: 31
+2026-12-31 16:34:35 | INFO     | __main__ | Calculated missing percentage and divide into high, medium and low
+2026-12-31 16:34:35 | INFO     | __main__ | Split the dataset
+2026-12-31 16:34:35 | INFO     | src.preprocessing.preprocessor | Build numerical pipeline
+2026-12-31 16:34:35 | INFO     | src.preprocessing.preprocessor | Build ordinal pipeline
+2026-12-31 16:34:35 | INFO     | src.preprocessing.preprocessor | Build mapping pipeline
+2026-12-31 16:34:35 | INFO     | src.preprocessing.preprocessor | Build nominal pipeline
+2026-12-31 16:34:35 | INFO     | src.preprocessing.preprocessor | Build column transformer
+2026-12-31 16:41:45 | INFO     | __main__ | Training Started
+2026-12-31 16:41:45 | INFO     | __main__ | Using only first 10k row for fast execution
+2026-12-31 16:41:45 | INFO     | __main__ | Merged Transaction and Identity data
+2026-12-31 16:41:45 | INFO     | src.data.data_loader | Row: 10000, Columns: 434
+2026-12-31 16:41:45 | INFO     | src.data.data_loader | There are 327 columns in train dataset with missing values.
+2026-12-31 16:41:45 | INFO     | __main__ | Merge data loaded
+2026-12-31 16:41:45 | INFO     | __main__ | Numerical: 401, Categorical: 31
+2026-12-31 16:41:45 | INFO     | __main__ | Calculated missing percentage and divide into high, medium and low
+2026-12-31 16:41:45 | INFO     | __main__ | Split the dataset
+2026-12-31 16:41:45 | INFO     | src.preprocessing.preprocessor | Build numerical pipeline
+2026-12-31 16:41:45 | INFO     | src.preprocessing.preprocessor | Build ordinal pipeline
+2026-12-31 16:41:45 | INFO     | src.preprocessing.preprocessor | Build mapping pipeline
+2026-12-31 16:41:45 | INFO     | src.preprocessing.preprocessor | Build nominal pipeline
+2026-12-31 16:41:45 | INFO     | src.preprocessing.preprocessor | Build column transformer
+2026-12-31 16:43:23 | INFO     | __main__ | Training Started
+2026-12-31 16:43:23 | INFO     | __main__ | Using only first 10k row for fast execution
+2026-12-31 16:43:23 | INFO     | __main__ | Merged Transaction and Identity data
+2026-12-31 16:43:23 | INFO     | src.data.data_loader | Row: 10000, Columns: 434
+2026-12-31 16:43:23 | INFO     | src.data.data_loader | There are 327 columns in train dataset with missing values.
+2026-12-31 16:43:23 | INFO     | __main__ | Merge data loaded
+2026-12-31 16:43:23 | INFO     | __main__ | Numerical: 401, Categorical: 31
+2026-12-31 16:43:24 | INFO     | __main__ | Calculated missing percentage and divide into high, medium and low
+2026-12-31 16:43:24 | INFO     | __main__ | Split the dataset
+2026-12-31 16:43:24 | INFO     | src.preprocessing.preprocessor | Build numerical pipeline
+2026-12-31 16:43:24 | INFO     | src.preprocessing.preprocessor | Build ordinal pipeline
+2026-12-31 16:43:24 | INFO     | src.preprocessing.preprocessor | Build mapping pipeline
+2026-12-31 16:43:24 | INFO     | src.preprocessing.preprocessor | Build nominal pipeline
+2026-12-31 16:43:24 | INFO     | src.preprocessing.preprocessor | Build column transformer
+2026-12-31 16:46:41 | INFO     | __main__ | Training Started
+2026-12-31 16:46:41 | INFO     | __main__ | Using only first 10k row for fast execution
+2026-12-31 16:46:41 | INFO     | __main__ | Merged Transaction and Identity data
+2026-12-31 16:46:41 | INFO     | src.data.data_loader | Row: 10000, Columns: 434
+2026-12-31 16:46:41 | INFO     | src.data.data_loader | There are 327 columns in train dataset with missing values.
+2026-12-31 16:46:41 | INFO     | __main__ | Merge data loaded
+2026-12-31 16:46:41 | INFO     | __main__ | Numerical: 401, Categorical: 31
+2026-12-31 16:46:41 | INFO     | __main__ | Calculated missing percentage and divide into high, medium and low
+2026-12-31 16:46:41 | INFO     | __main__ | Split the dataset
+2026-12-31 16:46:41 | INFO     | src.preprocessing.preprocessor | Build numerical pipeline
+2026-12-31 16:46:41 | INFO     | src.preprocessing.preprocessor | Build ordinal pipeline
+2026-12-31 16:46:41 | INFO     | src.preprocessing.preprocessor | Build mapping pipeline
+2026-12-31 16:46:41 | INFO     | src.preprocessing.preprocessor | Build nominal pipeline
+2026-12-31 16:46:41 | INFO     | src.preprocessing.preprocessor | Build column transformer

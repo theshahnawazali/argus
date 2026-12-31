@@ -1,7 +1,8 @@
 import pandas as pd
 
-from ..utils.logger import get_logger
-from ...config.config import (
+from pathlib import Path
+from src.utils.logger import get_logger
+from config.config import (
     TRANSACTION_PATH,
     IDENTITY_PATH,
     MERGE_PATH,
@@ -18,7 +19,10 @@ logger = get_logger(__name__)
 
 
 
-def merge_data(path : str):
+def merge_data(path : str) -> pd.DataFrame:
+    if Path.exists(path):
+        return None
+    
     transaction = pd.read_csv(TRANSACTION_PATH)
     identity = pd.read_csv(IDENTITY_PATH)
 
@@ -31,13 +35,22 @@ def merge_data(path : str):
         how="left"
     )
 
+    # Temporary for fast exacuation
+    data = data.head(n=10000)
+
     data.to_csv(path, index=False)
 
     logger.info(f"merge file save succesfully at {path}")
 
-def load_data() -> pd.DataFrame:
+    return data
+
+def load_data(
+    df : pd.DataFrame | None = None
+) -> pd.DataFrame:
     try:
-        df = pd.read_csv(MERGE_PATH)
+        if df is None:
+            df = pd.read_csv(MERGE_PATH)
+
         row, col = df.shape
 
         missing_cols = [

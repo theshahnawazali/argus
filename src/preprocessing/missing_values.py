@@ -1,50 +1,56 @@
 import pandas as pd
+from sklearn.base import BaseEstimator, TransformerMixin
 
+class MissingHandler(BaseEstimator, TransformerMixin):
 
-class MissingvalueHandler:
-    def __init__(self, threshold_high=90, threshold_low=40):
+    def __init__(self, threshold_high=90, threshold_low=40,
+                strategy="median"):
         self.threshold_high = threshold_high
         self.threshold_low = threshold_low
+        self.strategy = strategy
 
-    def handle_missing_numerical(self, df, columns):
-        new_cols  = {}
-        
-        for col in columns:
-            missing_pct = df[col].isna().mean() * 100
+    def fit(self, X, y=None):
+        missing_pct = X.isna().mean() * 100
 
-            if missing_pct == 0:
-                continue
-            elif missing_pct > :
-                df.drop(columns=[col], inplace=True)
-            elif missing_pct < self.threshold_high:
-                df[col] = df[col].fillna(df[col].median())
-            else:
-                if missing_pct >= self.threshold_low:
-                    new_cols[f'{col}_was_missing'] = df[col].isna().astype(int)
-                    
-                df[col] = df[col].fillna(df[col].median())
-                
-        if new_cols:
-            df = pd.concat([df, pd.DataFrame(new_cols, index=df.index)], axis=1)
-            
-        return df
+        self.drop_cols_ = [
+            col for col in X.columns
+            if missing_pct[col] > self.threshold_high
+        ]
 
-    def handle_missing_categorical(self, df, columns):
-        new_cols  = {}
-        
-        for col in columns:
-            missing_pct = df[col].isna().mean() * 100
-            
-            if missing_pct == 0:
-                continue
-            elif missing_pct > self.threshold_high:
-                df.drop(columns=[col], inplace=True)
-            elif missing_pct < self.threshold_low:
-                df[col] = df[col].fillna(df[col].mode()[0])
-            else:
-                new_cols[f'{col}_was_missing'] = df[col].isna().astype(int)
-                df[col] = df[col].fillna("missing")
+        cols = [col for col in X.columns if col not in self.drop_cols_]
 
-        df = pd.concat([df, pd.DataFrame(new_cols)], axis=1)
-        
-        return df
+        if self.strategy == "median":
+            self.fill_values_ = X[cols].median().to_dict()
+        else:
+            self.fill_values_ = {
+                col: X[col].mode().iloc[0]
+                if missing_pct[col] < self.threshold_low
+                else "missing"
+                for col in cols
+            }
+
+        self.indicator_cols_ = [
+            col for col in cols
+            if missing_pct[col] >= self.threshold_low
+        ]
+
+        return self
+
+    def transform(self, X):
+        X = X.copy()
+
+        cols = [col for col in self.indicator_cols_ if col in X.columns]
+
+        if cols:
+            missing_flags = X[cols].isna().astype(int)
+            missing_flags.columns = [
+                f"{col}_was_missing" for col in cols
+            ]
+
+            X = pd.concat([X, missing_flags], axis=1)
+
+        for col, value in self.fill_values_.items():
+            if col in X.columns:
+                X[col] = X[col].fillna(value)
+
+        return X.drop(columns=self.drop_cols_, errors="ignore")
